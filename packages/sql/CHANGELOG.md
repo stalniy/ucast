@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.4.0](https://github.com/stalniy/ucast/compare/@ucast/sql@0.3.0...@ucast/sql@0.4.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sql:** adds dialect features spec and LIKE operators ([#101](https://github.com/stalniy/ucast/issues/101))
+
+### Features
+
+* **sql:** adds dialect features spec and LIKE operators ([#101](https://github.com/stalniy/ucast/issues/101)) ([1578fda](https://github.com/stalniy/ucast/commit/1578fda16ef4d4dee3073e406d9dceb07eb47d30))
+
+
+### Bug Fixes
+
+* fixes integration with drizzle &gt;=v1-rc.5 ([#104](https://github.com/stalniy/ucast/issues/104)) ([e9e0053](https://github.com/stalniy/ucast/commit/e9e0053f0e537d9f0da41812cab769af0eb2c359))
+
 ## [0.3.0](https://github.com/stalniy/ucast/compare/@ucast/sql@0.2.1...@ucast/sql@0.3.0) (2026-10-23)
 
 
