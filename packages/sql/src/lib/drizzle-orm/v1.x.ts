@@ -88,7 +88,10 @@ export function createDrizzleInterpreter<TConfig extends Record<string, unknown>
               ? aliasedTable(relation.throughTable, junctionAlias) : undefined,
           );
           if (!filter) throw new Error(`Invalid join for relation "${name}"`);
-          return { filter, join: joinCondition };
+          return {
+            filter: Array.isArray(filter) ? new SQL(filter) : filter,
+            join: Array.isArray(joinCondition) ? new SQL(joinCondition) : joinCondition
+          };
         },
       };
     }

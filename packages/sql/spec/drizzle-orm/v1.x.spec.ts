@@ -42,14 +42,17 @@ describe(`${createDrizzleInterpreter.name} v1.x`, () => {
 
   it('preserves native through relations and predefined filters', () => {
     const users = sqlite.sqliteTable('users', {
-      id: sqlite.integer('id'), name: sqlite.text('name'),
+      id: sqlite.integer('id'),
+      name: sqlite.text('name'),
     })
     const roles = sqlite.sqliteTable('roles', {
-      id: sqlite.integer('id'), name: sqlite.text('role_name'),
+      id: sqlite.integer('id'),
+      name: sqlite.text('role_name'),
       active: sqlite.integer('active', { mode: 'boolean' }),
     })
     const userRoles = sqlite.sqliteTable('user_roles', {
-      userId: sqlite.integer('user_id'), roleId: sqlite.integer('role_id'),
+      userId: sqlite.integer('user_id'),
+      roleId: sqlite.integer('role_id'),
     })
     const relations = drizzle.defineRelations({ users, roles, userRoles }, r => ({
       users: {
@@ -215,7 +218,7 @@ describe(`${createDrizzleInterpreter.name} v1.x`, () => {
       expect(() => createDrizzleInterpreter({ schema: { users, posts, relations } }))
         .to.throw('Invalid column pairs for relation "posts"')
 
-      relation.sourceColumns = [users.id]
+      relation.sourceColumns = [users.id as any]
       relation.targetColumns = []
       expect(() => createDrizzleInterpreter({ schema: { users, posts, relations } }))
         .to.throw('Invalid column pairs for relation "posts"')
