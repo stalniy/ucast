@@ -103,7 +103,7 @@
     "chai": "^4.2.0",
     "chai-spies": "^1.0.0",
     "drizzle-orm-v0": "npm:drizzle-orm@0.45.4",
-    "drizzle-orm-v1": "npm:drizzle-orm@1.0.0-rc.4",
+    "drizzle-orm-v1": "npm:drizzle-orm@1.0.0-rc.6",
     "knex": "^3.1.0",
     "mocha": "^8.0.1",
     "nyc": "^18.0.0",
