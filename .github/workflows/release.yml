@@ -4,19 +4,76 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      recovery_sha:
+        description: 'Release commit SHA to recover (leave empty for a normal release run)'
+        type: string
+        required: false
+      recovery_paths:
+        description: 'JSON array of package paths from that release, e.g. ["packages/js","packages/sql"]'
+        type: string
+        required: false
+        default: '[]'
 
 jobs:
   release:
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     outputs:
-      paths_released: ${{ steps.release-pl.outputs.paths_released }}
+      paths_released: ${{ steps.recovery.outputs.paths_released || steps.release-pl.outputs.paths_released }}
+      release_sha: ${{ steps.recovery.outputs.release_sha || github.sha }}
     permissions:
       contents: write
       issues: write
       pull-requests: write
     steps:
+      - name: Validate recovery inputs
+        if: ${{ inputs.recovery_sha != '' }}
+        env:
+          RECOVERY_SHA: ${{ inputs.recovery_sha }}
+          RECOVERY_PATHS: ${{ inputs.recovery_paths }}
+        run: |
+          set -euo pipefail
+          [[ "$RECOVERY_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo 'recovery_sha must be a full commit SHA' >&2; exit 1; }
+          jq -e 'type == "array" and length > 0 and
+            all(.[]; type == "string" and test("^packages/(core|js|mongo|mongo2js|sql)$")) and
+            (unique | length) == length' <<< "$RECOVERY_PATHS" > /dev/null || {
+              echo 'recovery_paths must be a nonempty JSON array of unique release package paths' >&2
+              exit 1
+            }
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        if: ${{ inputs.recovery_sha != '' }}
+        with:
+          ref: ${{ inputs.recovery_sha }}
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - name: Supply recovery outputs
+        id: recovery
+        if: ${{ inputs.recovery_sha != '' }}
+        env:
+          RECOVERY_PATHS: ${{ inputs.recovery_paths }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git merge-base --is-ancestor HEAD FETCH_HEAD || {
+            echo 'Recovery commit must be an ancestor of main' >&2
+            exit 1
+          }
+          while IFS= read -r p; do
+            name=$(jq -r '.name' "$p/package.json")
+            version=$(jq -r '.version' "$p/package.json")
+            tag="$name@$version"
+            if [[ $(git rev-list -n 1 "refs/tags/$tag") != "$(git rev-parse HEAD)" ]]; then
+              echo "$tag must point to the recovery commit" >&2
+              exit 1
+            fi
+          done < <(jq -r '.[]' <<< "$RECOVERY_PATHS")
+          echo "paths_released=$(jq -c . <<< "$RECOVERY_PATHS")" >> "$GITHUB_OUTPUT"
+          echo "release_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
         id: release-pl
+        if: ${{ inputs.recovery_sha == '' }}
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
@@ -29,6 +86,9 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ needs.release.outputs.release_sha }}
+          persist-credentials: false
       - uses: ./.github/actions/setup-deps
       - name: Build packages
         env:
@@ -59,6 +119,9 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ needs.release.outputs.release_sha }}
+          persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
@@ -72,19 +135,33 @@ jobs:
       - name: Publish packages
         env:
           PATHS_RELEASED: ${{ needs.release.outputs.paths_released }}
+          RECOVERY_SHA: ${{ inputs.recovery_sha }}
         run: | # shell
           set -euo pipefail
+          # A recovery dispatch runs at current main while building an older commit.
+          # Avoid provenance that would identify the dispatch commit as package source.
+          if [[ -n "$RECOVERY_SHA" ]]; then
+            export NPM_CONFIG_PROVENANCE=false
+          fi
+          node -e 'const [major, minor, patch] = process.argv[1].split(".").map(Number); if (major < 11 || major === 11 && (minor < 5 || minor === 5 && patch < 1)) process.exit(1)' "$(npm --version)" || {
+            echo 'npm 11.5.1 or later is required for trusted publishing' >&2
+            exit 1
+          }
           # Retry a partial release by re-running the failed job in this workflow run.
           paths=$(jq -r '.[]' <<< "$PATHS_RELEASED")
           for p in $paths; do
             name=$(jq -r '.name' "$p/package.json")
             version=$(jq -r '.version' "$p/package.json")
-            if npm view "$name@$version" version --json > /tmp/npm-view.json; then
+            if published=$(npm view "$name@$version" version --json 2>&1); then
+              if [[ $(jq -r . <<< "$published") != "$version" ]]; then
+                echo "Unexpected version returned for $name@$version: $published" >&2
+                exit 1
+              fi
               echo "$name@$version is already published; skipping"
               continue
-            elif ! jq -e '.error.code == "E404"' /tmp/npm-view.json > /dev/null; then
+            elif [[ "$published" != *E404* ]]; then
               echo "Failed to check whether $name@$version is published" >&2
-              cat /tmp/npm-view.json >&2
+              echo "$published" >&2
               exit 1
             fi
             npm publish "$GITHUB_WORKSPACE/release-packages/${p##*/}.tgz" --access public
