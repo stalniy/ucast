@@ -1,5 +1,5 @@
-import { FieldCondition, ITSELF } from '@ucast/core';
-import { IsArray, JsInterpretationOptions, JsInterpreter } from './types';
+import { type FieldCondition, ITSELF } from '@ucast/core';
+import { type IsArray, type JsInterpretationOptions, type JsInterpreter } from './types.ts';
 
 export type AnyObject = Record<PropertyKey, unknown>;
 export type GetField = (object: any, field: string) => any;

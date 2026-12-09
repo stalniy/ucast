@@ -1,4 +1,4 @@
-import { Comparable } from '@ucast/core';
+import type { Comparable } from '@ucast/core';
 
 export interface MongoQueryTopLevelOperators<Value> {
   $and?: MongoQuery<Value>[],

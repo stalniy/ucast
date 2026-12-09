@@ -1,6 +1,6 @@
-import { Condition } from './Condition';
-import { Parse } from './types';
-import { AnyInterpreter } from './interpreter';
+import { type Condition } from './Condition.ts';
+import { type Parse } from './types.ts';
+import { type AnyInterpreter } from './interpreter.ts';
 
 type Bound<T> = T extends (first: Condition, ...args: infer A) => any
   ? { (...args: A): ReturnType<T>, ast: Condition; }

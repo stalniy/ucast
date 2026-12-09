@@ -1,12 +1,12 @@
 import {
-  CompoundCondition as Compound,
-  FieldCondition as Field,
-  DocumentCondition as Document,
+  type CompoundCondition as Compound,
+  type FieldCondition as Field,
+  type DocumentCondition as Document,
   type Condition,
   type Comparable,
   ITSELF,
 } from '@ucast/core';
-import type { JsInterpreter as Interpret } from './types';
+import type { JsInterpreter as Interpret } from './types.ts';
 import {
   includes,
   testValueOrArray,
@@ -18,8 +18,8 @@ import {
   testRegExp,
   likePatternToRegexp,
   arraySome,
-} from './utils';
-import { getObjectFieldCursor } from './interpreter';
+} from './utils.ts';
+import { getObjectFieldCursor } from './interpreter.ts';
 
 export const or: Interpret<Compound> = (node, object, { interpret }) => {
   return node.value.some(condition => interpret(condition, object));

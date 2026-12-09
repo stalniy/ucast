@@ -1,21 +1,22 @@
 import { FieldCondition, buildAnd, buildOr } from '@ucast/core'
+import { before, after, describe, beforeEach, afterEach, it } from 'node:test'
 import {
+  Brackets,
   DataSource,
   type EntityMetadata,
   EntitySchema,
-  Brackets,
   type SelectQueryBuilder
 } from 'typeorm'
-import { createTypeOrmInterpreter, typeormToSqlMetadata, interpret } from '../src/lib/typeorm.ts'
-import { expect, linearize } from './specHelper.ts'
-import { eq, someRelation } from '../src/interpreters.ts'
 import { createDefaultSqlComposer } from '../src/interpreter.ts'
+import { eq, someRelation } from '../src/interpreters.ts'
+import { createTypeOrmInterpreter, interpret, typeormToSqlMetadata } from '../src/lib/typeorm.ts'
 import {
   expectedRelationNames,
   namesOf,
   relationConditions,
   relationSeeds
 } from './relationTestsConfig.ts'
+import { expect, linearize } from './specHelper.ts'
 
 type OrmContext = Awaited<ReturnType<typeof configureORM>>
 
@@ -317,11 +318,11 @@ describe('Condition interpreter for TypeORM', () => {
       'FROM "user" "u"',
       'WHERE (EXISTS (' +
         'SELECT 1 FROM "project" as "projects_ucast0"',
-        'WHERE "u"."id" = "projects_ucast0"."userId"',
-        'AND EXISTS (' +
+      'WHERE "u"."id" = "projects_ucast0"."userId"',
+      'AND EXISTS (' +
           'SELECT 1 FROM "deadline" as "deadlines_ucast1"',
-          'WHERE "projects_ucast0"."id" = "deadlines_ucast1"."projectId"',
-          'AND "deadlines_ucast1"."date" = :0' +
+      'WHERE "projects_ucast0"."id" = "deadlines_ucast1"."projectId"',
+      'AND "deadlines_ucast1"."date" = :0' +
         ')' +
       '))'
     ].join(' '))

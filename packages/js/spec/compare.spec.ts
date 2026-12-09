@@ -1,5 +1,6 @@
-import { compare } from '../src'
-import { expect } from './specHelper'
+import { describe, it } from 'node:test'
+import { compare } from '../src/index.ts'
+import { expect } from './specHelper.ts'
 
 describe(compare.name, () => {
   it('returns null for incompatible types in either direction', () => {

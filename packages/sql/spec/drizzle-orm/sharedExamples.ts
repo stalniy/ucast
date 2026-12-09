@@ -1,13 +1,14 @@
-import { expect } from '../specHelper.ts'
-import { FieldCondition, CompoundCondition, type Condition } from '@ucast/core'
+import { CompoundCondition, FieldCondition, type Condition } from '@ucast/core';
+import { describe, it } from 'node:test';
+import { expect } from '../specHelper.ts';
 // @ts-expect-error better-sqlite3 has no types
-import Database from 'better-sqlite3'
+import Database from 'better-sqlite3';
 
-import { allInterpreters, eq, type SqlOperator } from '../../src/index.ts'
+import { allInterpreters, eq, type SqlOperator } from '../../src/index.ts';
 import type {
   DrizzleInterpreterOptions,
   DrizzleQueryOptions,
-} from '../../src/lib/drizzle-orm/base.ts'
+} from '../../src/lib/drizzle-orm/base.ts';
 
 export interface RelationDefinition {
   target: string;

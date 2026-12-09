@@ -7,6 +7,8 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "noErrorTruncation": true,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true
   }
 }

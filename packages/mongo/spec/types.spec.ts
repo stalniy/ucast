@@ -1,5 +1,6 @@
-import type { MongoQuery } from '../src'
-import { expect } from './specHelper'
+import { describe, it } from 'node:test'
+import type { MongoQuery } from '../src/index.ts'
+import { expect } from './specHelper.ts'
 
 describe('MongoQuery types', () => {
   it('accepts field operators with item values for readonly array fields', () => {

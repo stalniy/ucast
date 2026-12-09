@@ -1,4 +1,4 @@
-import { MongoQueryOperators } from './types';
+import type { MongoQueryOperators } from './types.ts';
 
 export const hasOwn: (object: object, key: PropertyKey) => boolean = (Object as {
   hasOwn?: (object: object, key: PropertyKey) => boolean
@@ -9,7 +9,7 @@ export function hasOperators(value: any): value is MongoQueryOperators {
     return false;
   }
 
-  for (const prop in value) {  
+  for (const prop in value) {
     if (hasOwn(value, prop) && prop[0] === '$') {
       return true;
     }

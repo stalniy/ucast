@@ -1,19 +1,19 @@
 import {
   CompoundCondition,
   FieldCondition,
-  NamedInstruction,
-  CompoundInstruction,
-  FieldInstruction,
-  DocumentInstruction,
-  Comparable,
   ITSELF,
   NULL_CONDITION,
-  FieldParsingContext,
   optimizedCompoundCondition,
-  ObjectQueryFieldParsingContext,
-  ParsingContext,
+  type Comparable,
+  type CompoundInstruction,
+  type DocumentInstruction,
+  type FieldInstruction,
+  type FieldParsingContext,
+  type NamedInstruction,
+  type ObjectQueryFieldParsingContext,
+  type ParsingContext,
 } from '@ucast/core';
-import type { MongoQuery } from './types';
+import type { MongoQuery } from './types.ts';
 
 export const $and: CompoundInstruction<MongoQuery<any>[]> = {
   type: 'compound',

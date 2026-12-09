@@ -1,4 +1,4 @@
-import { Condition, ITSELF, InterpretationContext } from '@ucast/core';
+import { type Condition, type ITSELF, type InterpretationContext } from '@ucast/core';
 
 export type IsArray = (value: unknown) => boolean;
 

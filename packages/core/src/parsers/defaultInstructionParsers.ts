@@ -2,12 +2,12 @@ import {
   FieldCondition,
   CompoundCondition,
   DocumentCondition,
-} from '../Condition';
+} from '../Condition.ts';
 import {
-  DocumentInstruction,
-  CompoundInstruction,
-  FieldInstruction,
-} from '../types';
+  type DocumentInstruction,
+  type CompoundInstruction,
+  type FieldInstruction,
+} from '../types.ts';
 
 interface DefaultParsers {
   compound: Exclude<CompoundInstruction['parse'], undefined>,

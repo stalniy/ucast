@@ -1,4 +1,4 @@
-import { Condition, CompoundCondition, NULL_CONDITION } from './Condition';
+import { type Condition, CompoundCondition, NULL_CONDITION } from './Condition.ts';
 
 const hasOwn: (object: object, key: PropertyKey) => boolean = (Object as {
   hasOwn?: (object: object, key: PropertyKey) => boolean

@@ -1,6 +1,6 @@
 import {
-  CompoundCondition,
-  FieldCondition,
+  type CompoundCondition,
+  type FieldCondition,
   type Condition,
   type Comparable
 } from '@ucast/core';

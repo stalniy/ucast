@@ -55,10 +55,10 @@
   "scripts": {
     "build": "rm -rf dist/* && tsc -p tsconfig.build.json && tsdown -c tsdown.config.mjs",
     "lint": "eslint --ext .js,.ts src/ spec/",
-    "coverage": "nyc -n src npm run test && nyc report --reporter=lcov",
     "release.prepare": "npm run lint && npm test && NODE_ENV=production npm run build",
     "release": "npm run release.prepare && pnpm publish",
-    "test": "mocha -r ./node_modules/ts-node/register \"spec/**/*.spec.ts\""
+    "coverage": "mkdir -p coverage && node --test -r ./node_modules/ts-node/register --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"spec/**/*.spec.ts\"",
+    "test": "node --test -r ./node_modules/ts-node/register \"spec/**/*.spec.ts\""
   },
   "repository": {
     "type": "git",
@@ -96,7 +96,6 @@
     "@types/bluebird": "^3.5.32",
     "@types/chai": "^4.2.11",
     "@types/chai-spies": "^1.0.1",
-    "@types/mocha": "^7.0.2",
     "@types/node": "^24.3.1",
     "@types/validator": "^13.1.0",
     "better-sqlite3": "^12.11.1",
@@ -105,8 +104,6 @@
     "drizzle-orm-v0": "npm:drizzle-orm@0.45.4",
     "drizzle-orm-v1": "npm:drizzle-orm@1.0.0-rc.6",
     "knex": "^3.1.0",
-    "mocha": "^8.0.1",
-    "nyc": "^18.0.0",
     "objection": "^3.1.5",
     "reflect-metadata": "^0.2.2",
     "sequelize": "^6.37.7",

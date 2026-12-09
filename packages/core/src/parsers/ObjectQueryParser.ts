@@ -1,19 +1,19 @@
-import { Condition } from '../Condition';
+import { type Condition } from '../Condition.ts';
 import {
-  NamedInstruction,
-  ParsingInstruction,
-  FieldParsingContext,
-  ParsingContext,
-} from '../types';
-import { buildAnd } from '../builder';
-import { defaultInstructionParsers } from './defaultInstructionParsers';
+  type NamedInstruction,
+  type ParsingInstruction,
+  type FieldParsingContext,
+  type ParsingContext,
+} from '../types.ts';
+import { buildAnd } from '../builder.ts';
+import { defaultInstructionParsers } from './defaultInstructionParsers.ts';
 import {
   identity,
   hasOperators,
   object,
   pushIfNonNullCondition,
   objectKeysSkipIgnore,
-} from '../utils';
+} from '../utils.ts';
 
 export type FieldQueryOperators<T extends {}> = {
   [K in keyof T]: T[K] extends {} ? T[K] : never
@@ -43,7 +43,7 @@ export class ObjectQueryParser<
   private _fieldInstructionContext: ObjectQueryFieldParsingContext;
   private _documentInstructionContext: ParsingContext<{ query: {} }>;
   private readonly _options: Required<
-  Pick<QueryOptions, 'operatorToConditionName' | 'defaultOperatorName' | 'mergeFinalConditions'>
+    Pick<QueryOptions, 'operatorToConditionName' | 'defaultOperatorName' | 'mergeFinalConditions'>
   >;
 
   private readonly _objectKeys: typeof Object.keys;

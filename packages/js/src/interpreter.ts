@@ -1,6 +1,6 @@
 import { createInterpreter, ITSELF } from '@ucast/core';
-import { getValueByPath, AnyObject, GetField } from './utils';
-import { IsArray, JsInterpretationOptions, JsInterpreter } from './types';
+import { getValueByPath, type AnyObject, type GetField } from './utils.ts';
+import { type IsArray, type JsInterpretationOptions, type JsInterpreter } from './types.ts';
 
 const defaultGet = (object: AnyObject, field: string) => object[field];
 const defaultIsArray: IsArray = Array.isArray;

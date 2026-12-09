@@ -1,5 +1,6 @@
-import { expect } from 'chai'
-import { createTranslatorFactory, FieldCondition, createInterpreter, InterpretationContext } from '../src'
+import { describe, it } from 'node:test'
+import { expect } from './specHelper.ts'
+import { createTranslatorFactory, FieldCondition, createInterpreter, type InterpretationContext } from '../src/index.ts'
 
 type Interpreter = (
   node: FieldCondition,

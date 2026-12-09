@@ -1,10 +1,13 @@
 import tseslint from 'typescript-eslint';
-import importPlugin from "eslint-plugin-import";
+import importPlugin from "eslint-plugin-import-x";
 import globals from "globals";
 import js from "@eslint/js"
 import { defineConfig } from 'eslint/config';
 import stylisticJs from '@stylistic/eslint-plugin-js'
 import stylisticTs from '@stylistic/eslint-plugin-ts'
+
+const { 'import-x/resolver': _typescriptResolver, ...importTypescriptSettings } =
+    importPlugin.flatConfigs.typescript.settings;
 
 export default defineConfig(
     {
@@ -13,14 +16,18 @@ export default defineConfig(
     js.configs.recommended,
     tseslint.configs.recommended,
     tseslint.configs.stylistic,
-    importPlugin.flatConfigs.typescript,
+    {
+        ...importPlugin.flatConfigs.typescript,
+        settings: importTypescriptSettings,
+    },
     {
         plugins: {
-            '@stylistic/js': stylisticJs,
-            '@stylistic/ts': stylisticTs,
             '@typescript-eslint': tseslint.plugin,
         },
         rules: {
+            "@typescript-eslint/consistent-type-imports": ["error", {
+                fixStyle: "inline-type-imports"
+            }],
             "@typescript-eslint/consistent-type-definitions": "off",
             "@typescript-eslint/no-empty-object-type": "off",
             "@typescript-eslint/prefer-for-of": "off",
@@ -34,11 +41,19 @@ export default defineConfig(
                 "caughtErrorsIgnorePattern": "^_",
                 "destructuredArrayIgnorePattern": "^_"
               }
-            ]
+            ],
+            'import-x/extensions': ["error", "always", {
+                fix: true,
+                ignorePackages: true
+            }]
         }
     },
     {
         files: ["**/*.ts", "**/*.js"],
+        plugins: {
+            '@stylistic/js': stylisticJs,
+            '@stylistic/ts': stylisticTs,
+        },
         languageOptions: {
             parser: tseslint.parser,
             ecmaVersion: 5,
@@ -48,16 +63,16 @@ export default defineConfig(
             },
         },
         settings: {
-            "import/parsers": {
+            "import-x/parsers": {
                 "@typescript-eslint/parser": [".ts", ".tsx", ".d.ts"],
             },
-            "import/resolver": {
+            "import-x/resolver": {
                 node: {
                     extensions: [".mjs", ".js", ".json", ".ts", ".d.ts"],
                 },
             },
-            "import/extensions": [".js", ".mjs", ".jsx", ".ts", ".tsx", ".d.ts"],
-            "import/external-module-folders": ["node_modules", "node_modules/@types"],
+            "import-x/extensions": [".js", ".mjs", ".jsx", ".ts", ".tsx", ".d.ts"],
+            "import-x/external-module-folders": ["node_modules", "node_modules/@types"],
         },
         rules: {
             "@stylistic/js/max-len": ["error", {
@@ -66,6 +81,7 @@ export default defineConfig(
                 ignoreStrings: true,
                 ignoreTemplateLiterals: true,
             }],
+            '@stylistic/ts/indent': ['error', 2],
 
             "@stylistic/js/lines-between-class-members": ["error", "always", {
                 exceptAfterSingleLine: true,
@@ -97,7 +113,7 @@ export default defineConfig(
         rules: {
             "@stylistic/ts/semi": ["error", "never"],
             "@typescript-eslint/no-unused-expressions": "off",
-            "import/no-extraneous-dependencies": "off",
+            "import-x/no-extraneous-dependencies": "off",
         },
     }
 );

@@ -1,8 +1,9 @@
 /* eslint @typescript-eslint/no-unused-expressions: "off" */
 import { FieldCondition as Field, ITSELF } from '@ucast/core'
-import { expect, spy } from './specHelper'
-import { allInterpreters, createJsInterpreter } from '../src'
-import { includeExamplesForFieldCondition } from './fieldConditionInterpreter.behavior'
+import { it } from 'node:test'
+import { allInterpreters, createJsInterpreter } from '../src/index.ts'
+import { includeExamplesForFieldCondition } from './fieldConditionInterpreter.behavior.ts'
+import { expect, spy } from './specHelper.ts'
 
 export function includeExamplesForLikeInterpreter(name: 'like' | 'ilike') {
   const interpret = createJsInterpreter({ [name]: allInterpreters[name] })

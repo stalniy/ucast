@@ -1,5 +1,6 @@
-import { guard } from '../src'
-import { expect } from './specHelper'
+import { describe, it } from 'node:test'
+import { guard } from '../src/index.ts'
+import { expect } from './specHelper.ts'
 
 describe('guard', () => {
   it('creates a mongo query matcher', () => {
