@@ -1,11 +1,11 @@
 import {
-  Condition,
-  buildAnd as and,
-  ParsingInstruction,
+  type Condition,
   ObjectQueryParser,
-  FieldQueryOperators,
+  buildAnd as and,
+  type FieldQueryOperators,
+  type ParsingInstruction,
 } from '@ucast/core';
-import { MongoQuery } from './types';
+import { type MongoQuery } from './types.ts';
 
 export interface ParseOptions {
   field: string

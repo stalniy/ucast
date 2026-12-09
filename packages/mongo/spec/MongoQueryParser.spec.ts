@@ -1,6 +1,7 @@
-import { FieldCondition } from '@ucast/core'
-import { MongoQueryParser, $eq } from '../src'
-import { expect } from './specHelper'
+import { describe, it } from 'node:test'
+import { type FieldCondition } from '@ucast/core'
+import { MongoQueryParser, $eq } from '../src/index.ts'
+import { expect } from './specHelper.ts'
 
 describe('MongoQueryParser', () => {
   it('removes `$` prefix from resulting condition operator name', () => {

@@ -1,16 +1,21 @@
-import { createTranslatorFactory, ParsingInstruction, Condition, ITSELF } from '@ucast/core';
 import {
-  MongoQuery,
+  createTranslatorFactory,
+  type ParsingInstruction,
+  type Condition,
+  ITSELF
+} from '@ucast/core';
+import {
+  type MongoQuery,
   MongoQueryParser,
-  MongoQueryFieldOperators,
+  type MongoQueryFieldOperators,
   allParsingInstructions,
   defaultParsers
 } from '@ucast/mongo';
 import {
   createJsInterpreter,
   allInterpreters,
-  JsInterpreter,
-  JsInterpretationOptions,
+  type JsInterpreter,
+  type JsInterpretationOptions,
   compare
 } from '@ucast/js';
 

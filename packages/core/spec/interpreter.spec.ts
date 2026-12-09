@@ -1,5 +1,6 @@
-import { expect } from 'chai'
-import { FieldCondition, createInterpreter } from '../src'
+import { describe, it, beforeEach } from 'node:test'
+import { expect } from './specHelper.ts'
+import { FieldCondition, createInterpreter } from '../src/index.ts'
 
 describe('createInterpreter', () => {
   let condition: FieldCondition

@@ -1,5 +1,6 @@
+import { describe, it } from 'node:test'
 import { FieldCondition as Field, ITSELF, DocumentCondition, CompoundCondition } from '@ucast/core'
-import { expect, spy } from './specHelper'
+import { expect, spy } from './specHelper.ts'
 import {
   eq,
   ne,
@@ -24,12 +25,12 @@ import {
   not,
   createJsInterpreter,
   compare as defaultCompare,
-} from '../src'
+} from '../src/index.ts'
 import {
   includeExamplesForFieldCondition,
   includeExamplesForEqualityInterpreter,
-} from './fieldConditionInterpreter.behavior'
-import { includeExamplesForLikeInterpreter } from './likeOperator.behavior'
+} from './fieldConditionInterpreter.behavior.ts'
+import { includeExamplesForLikeInterpreter } from './likeOperator.behavior.ts'
 
 describe('Condition Interpreter', () => {
   describe('eq', () => {

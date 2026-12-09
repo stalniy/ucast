@@ -1,5 +1,6 @@
-import { expect } from 'chai'
-import { FieldCondition, CompoundCondition, Condition } from '../src'
+import { describe, it } from 'node:test'
+import { expect } from './specHelper.ts'
+import { FieldCondition, CompoundCondition, type Condition } from '../src/index.ts'
 
 describe('AST', () => {
   describe('CompoundCondition', () => {

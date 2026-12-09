@@ -99,7 +99,7 @@ export function createDrizzleInterpreter<TConfig extends Record<string, unknown>
   return createInterpreter<TConfig>(operators, {
     tables,
     resolveRelation: (key, name) =>
-        typeof metadata[key] === "object" && metadata[key] && hasOwn(metadata[key], name)
-      ? metadata[key][name] : undefined,
+      typeof metadata[key] === "object" && metadata[key] && hasOwn(metadata[key], name)
+        ? metadata[key][name] : undefined,
   }, options);
 }

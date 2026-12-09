@@ -17,8 +17,8 @@
   "scripts": {
     "build": "rm -rf dist/* && tsc && tsdown -c ../../tsdown.config.mjs",
     "lint": "eslint --ext .js,.ts src/",
-    "test": "mocha -r ts-node/register spec/*",
-    "coverage": "nyc -n src npm run test && nyc report --reporter=lcov",
+    "test": "node --test spec/*",
+    "coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"spec/**/*.spec.ts\"",
     "release.prepare": "npm run lint && npm test && NODE_ENV=production npm run build",
     "release": "npm run release.prepare && pnpm publish"
   },
@@ -50,12 +50,8 @@
   "devDependencies": {
     "@types/chai": "^4.2.14",
     "@types/chai-spies": "^1.0.2",
-    "@types/mocha": "^7.0.2",
     "chai": "^4.2.0",
     "chai-spies": "^1.0.0",
-    "mocha": "^8.2.0",
-    "nyc": "^15.1.0",
-    "ts-node": "^10.9.2",
     "typescript": "^5.9.2"
   },
   "dependencies": {

@@ -1,6 +1,7 @@
+import { describe, it } from 'node:test'
 import { FieldCondition, CompoundCondition, DocumentCondition, ITSELF } from '@ucast/core'
-import { MongoQueryParser, allParsingInstructions } from '../src'
-import { expect } from './specHelper'
+import { MongoQueryParser, allParsingInstructions } from '../src/index.ts'
+import { expect } from './specHelper.ts'
 
 describe('Built-in instructions', () => {
   const parser = new MongoQueryParser(allParsingInstructions)

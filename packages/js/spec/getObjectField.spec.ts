@@ -1,6 +1,7 @@
+import { describe, it } from 'node:test'
 import { ITSELF } from '@ucast/core'
-import { expect } from './specHelper'
-import { getObjectField } from '../src'
+import { expect } from './specHelper.ts'
+import { getObjectField } from '../src/index.ts'
 
 describe('getObjectField', () => {
   it('returns passed value if field equals to ITSELF constant', () => {

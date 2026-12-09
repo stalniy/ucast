@@ -1,16 +1,17 @@
-import { FieldCondition, CompoundCondition, buildAnd } from '@ucast/core'
-import { Model, raw, snakeCaseMappers } from 'objection'
+import { CompoundCondition, FieldCondition, buildAnd } from '@ucast/core'
 import Knex from 'knex'
-import { createObjectionInterpreter, objectionToSqlMetadata, interpret } from '../src/lib/objection.ts'
-import { expect, linearize } from './specHelper.ts'
-import { eq, someRelation } from '../src/interpreters.ts'
+import { before, after, describe, it } from 'node:test'
+import { Model, raw, snakeCaseMappers } from 'objection'
 import { createDefaultSqlComposer } from '../src/interpreter.ts'
+import { eq, someRelation } from '../src/interpreters.ts'
+import { createObjectionInterpreter, interpret, objectionToSqlMetadata } from '../src/lib/objection.ts'
 import {
   expectedRelationNames,
   namesOf,
   relationConditions,
   relationSeeds
 } from './relationTestsConfig.ts'
+import { expect, linearize } from './specHelper.ts'
 
 describe(createObjectionInterpreter.name, () => {
   const orm = configureORM()

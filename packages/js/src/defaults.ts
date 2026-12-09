@@ -1,5 +1,5 @@
-import { createJsInterpreter } from './interpreter';
-import * as interpreters from './interpreters';
+import { createJsInterpreter } from './interpreter.ts';
+import * as interpreters from './interpreters.ts';
 
 export const allInterpreters = {
   ...interpreters,

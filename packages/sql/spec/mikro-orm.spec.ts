@@ -1,15 +1,16 @@
-import { FieldCondition, CompoundCondition, buildAnd } from '@ucast/core'
 import { Collection, EntitySchema, MikroORM, UnderscoreNamingStrategy } from '@mikro-orm/sqlite'
-import { createMikroORMInterpreter, mikroOrmToSqlMetadata } from '../src/lib/mikro-orm.ts'
-import { expect, linearize } from './specHelper.ts'
-import { eq, someRelation } from '../src/interpreters.ts'
+import { CompoundCondition, FieldCondition, buildAnd } from '@ucast/core'
+import { before, after, describe, it } from 'node:test'
 import { createDefaultSqlComposer } from '../src/interpreter.ts'
+import { eq, someRelation } from '../src/interpreters.ts'
+import { createMikroORMInterpreter, mikroOrmToSqlMetadata } from '../src/lib/mikro-orm.ts'
 import {
   expectedRelationNames,
   namesOf,
   relationConditions,
   relationSeeds
 } from './relationTestsConfig.ts'
+import { expect, linearize } from './specHelper.ts'
 
 type OrmContext = Awaited<ReturnType<typeof configureORM>>
 

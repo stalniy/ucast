@@ -1,6 +1,7 @@
 import { FieldCondition as Field } from '@ucast/core'
-import { expect, spy } from './specHelper'
-import { createJsInterpreter, allInterpreters, compare as defaultCompare } from '../src'
+import { it } from 'node:test'
+import { allInterpreters, createJsInterpreter, compare as defaultCompare } from '../src/index.ts'
+import { expect, spy } from './specHelper.ts'
 
 type Operators = keyof typeof allInterpreters
 

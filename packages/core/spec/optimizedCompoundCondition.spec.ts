@@ -1,5 +1,6 @@
-import { expect } from 'chai'
-import { optimizedCompoundCondition, FieldCondition, CompoundCondition, buildAnd, buildOr } from '../src'
+import { describe, it } from 'node:test'
+import { expect } from './specHelper.ts'
+import { optimizedCompoundCondition, FieldCondition, CompoundCondition, buildAnd, buildOr } from '../src/index.ts'
 
 describe('optimizedCompoundCondition', () => {
   const child = new FieldCondition('eq', 'x', 1)

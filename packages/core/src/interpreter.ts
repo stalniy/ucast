@@ -1,4 +1,4 @@
-import { Condition } from './Condition';
+import { type Condition } from './Condition.ts';
 
 type ArgsExceptLast<F extends (...args: any[]) => any> =
   F extends (a: any, c: any) => any

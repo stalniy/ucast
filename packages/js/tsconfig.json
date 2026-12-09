@@ -7,6 +7,6 @@
   "compilerOptions": {
     "outDir": "dist/types",
     "rootDir": ".",
-    "types": ["node", "mocha", "chai"],
+    "types": ["node", "chai"],
   }
 }

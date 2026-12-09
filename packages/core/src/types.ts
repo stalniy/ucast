@@ -1,4 +1,4 @@
-import { Condition } from './Condition';
+import { type Condition } from './Condition.ts';
 
 export type Named<T, Name extends string = string> = T & { name: Name };
 export type Parse<T = any> = (query: T, ...args: any[]) => Condition;

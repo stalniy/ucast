@@ -1,5 +1,6 @@
-import { squire } from '../src'
-import { expect } from './specHelper'
+import { describe, it } from 'node:test'
+import { squire } from '../src/index.ts'
+import { expect } from './specHelper.ts'
 
 describe('squire', () => {
   it('creates a mongo query matcher for primitives', () => {

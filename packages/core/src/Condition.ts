@@ -6,11 +6,12 @@ export interface Note<T> {
 
 export abstract class Condition<T = unknown> {
   private _notes!: Note<T>[];
+  public readonly operator: string;
+  public readonly value: T;
 
-  constructor(
-    public readonly operator: string,
-    public readonly value: T
-  ) {
+  constructor(operator: string, value: T) {
+    this.operator = operator;
+    this.value = value;
     Object.defineProperty(this, '_notes', {
       writable: true
     });

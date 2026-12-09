@@ -1,13 +1,14 @@
-import { expect, spy } from './specHelper'
+import { describe, it } from 'node:test'
+import { expect, spy } from './specHelper.ts'
 import {
   FieldCondition,
   CompoundCondition,
   DocumentCondition,
   ObjectQueryParser,
   defaultInstructionParsers,
-  ObjectQueryFieldParsingContext,
+  type ObjectQueryFieldParsingContext,
   ignoreValue
-} from '../src'
+} from '../src/index.ts'
 
 describe('ObjectQueryParser', () => {
   const eq = { type: 'field' }
